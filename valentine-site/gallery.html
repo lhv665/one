@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Our Love Story</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="story.html">Story</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reasons.html">Reasons</a></li>
+                <li><a href="proposal.html">Proposal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="gallery-page">
+        <h1 class="page-title">Our Beautiful Moments</h1>
+        <div class="gallery-grid">
+            <img src="https://picsum.photos/400/300?random=1" alt="Moment 1" data-index="0">
+            <img src="https://picsum.photos/400/300?random=2" alt="Moment 2" data-index="1">
+            <img src="https://picsum.photos/400/300?random=3" alt="Moment 3" data-index="2">
+            <img src="https://picsum.photos/400/300?random=4" alt="Moment 4" data-index="3">
+            <img src="https://picsum.photos/400/300?random=5" alt="Moment 5" data-index="4">
+            <img src="https://picsum.photos/400/300?random=6" alt="Moment 6" data-index="5">
+        </div>
+        <a href="reasons.html" class="next-btn">Next: Why I Love You 💖</a>
+    </main>
+
+    <!-- Modal for full-screen image view -->
+    <div id="image-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-image">
+        <div id="caption"></div>
+        <button id="prev-btn" class="carousel-btn"><</button>
+        <button id="next-btn" class="carousel-btn">></button>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ just for you</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

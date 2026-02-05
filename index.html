@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine Chinni? 💍❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ff4d6d, #590d22);
+      position: relative;
+    }
+
+    /* Background animation */
+    .proposal-bg {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #ff4d6d, #ff758f, #c9184a, #590d22);
+      background-size: 400% 400%;
+      animation: bgMove 10s ease infinite;
+      z-index: -3;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Hearts Layer */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0.85;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* Glass Effect */
+    .glass {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 22px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.45);
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 18px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+      z-index: 10;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Main Proposal Card */
+    .proposal-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .proposal-card {
+      width: min(650px, 92%);
+      padding: 45px 30px;
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease;
+      animation: fadeUp 1.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .proposal-title {
+      font-family: "Dancing Script", cursive;
+      font-size: 3.2rem;
+      color: #fff;
+      animation: pulse 2s infinite;
+      text-shadow: 0px 0px 20px rgba(255,255,255,0.3);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .proposal-subtitle {
+      margin-top: 18px;
+      color: #ffe5ec;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Special glowing text */
+    .name-highlight {
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 0px 0px 15px rgba(255, 255, 255, 0.6);
+    }
+
+    .proposal-buttons {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .yes-btn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0px 0px 25px rgba(255, 77, 109, 0.85);
+    }
+
+    .no-btn {
+      background: #fff;
+      color: #c9184a;
+    }
+
+    .no-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .result-text {
+      margin-top: 25px;
+      font-size: 1.6rem;
+      color: #fff;
+      font-weight: 800;
+      text-shadow: 0px 0px 15px rgba(255,255,255,0.7);
+      min-height: 40px;
+    }
+
+    /* Loading Love */
+    .loading-love {
+      margin-top: 28px;
+      color: #ffe5ec;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .dots {
+      display: inline-block;
+      animation: dotsAnim 1.2s infinite;
+    }
+
+    @keyframes dotsAnim {
+      0% { opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+
+    /* Confetti */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 14px;
+      background: white;
+      opacity: 0.85;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      text-align: center;
+      width: 100%;
+      color: #ffe5ec;
+      font-size: 0.9rem;
+      z-index: 5;
+    }
+
+    @media (max-width: 500px) {
+      .proposal-title {
+        font-size: 2.5rem;
+      }
+
+      .proposal-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="proposal-bg"></div>
+  <div class="hearts-layer"></div>
+
+  <button class="music-btn glass" onclick="toggleMusic()">
+    🎵 <span id="musicStatus">Play</span>
+  </button>
+
+  <main class="proposal-container">
+    <div class="proposal-card glass" id="tiltCard">
+      <h1 class="proposal-title">Will You Be My Valentine, Chinni? 💍❤️</h1>
+
+      <p class="proposal-subtitle">
+        Hey <span class="name-highlight">Chinni</span> 🥹❤️ <br><br>
+        You are not just my favorite person... you are my safe place, my happiness,
+        my peace, and my whole heart. <br><br>
+        So today I want to ask you something that means everything to me...
+      </p>
+
+      <div class="proposal-buttons">
+        <button class="btn yes-btn" onclick="sayYes()">YES 💖</button>
+        <button class="btn no-btn" id="noBtn">NO 😈</button>
+      </div>
+
+      <h2 class="result-text" id="resultText"></h2>
+
+      <div class="loading-love">
+        Loading Love <span class="dots">💗💗💗</span>
+      </div>
+    </div>
+
+    <div id="confetti"></div>
+  </main>
+
+  <footer>Made with ❤️ just for you</footer>
+
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Music Toggle
+    const bgMusic = document.getElementById("bgMusic");
+    const musicStatus = document.getElementById("musicStatus");
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicStatus.innerText = "Pause";
+      } else {
+        bgMusic.pause();
+        musicStatus.innerText = "Play";
+      }
+    }
+
+    // NO Button Escape
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNoButton() {
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth - 20;
+      const maxY = window.innerHeight - btnHeight - 80;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    // YES Button Confetti + Message
+    function sayYes() {
+      document.getElementById("resultText").innerText =
+        "YAYYYY CHINNI ❤️ I LOVE YOU FOREVER 💍✨🥹";
+
+      launchConfetti();
+    }
+
+    // Confetti Effect
+    function launchConfetti() {
+      const confettiContainer = document.getElementById("confetti");
+      confettiContainer.innerHTML = "";
+
+      for (let i = 0; i < 170; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti-piece");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        confetti.style.opacity = Math.random();
+
+        confettiContainer.appendChild(confetti);
+      }
+
+      setTimeout(() => {
+        confettiContainer.innerHTML = "";
+      }, 4500);
+    }
+
+    // Tilt Effect
+    const tiltCard = document.getElementById("tiltCard");
+
+    tiltCard.addEventListener("mousemove", (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / 30) * -1;
+      const rotateY = ((x - centerX) / 30);
+
+      tiltCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    tiltCard.addEventListener("mouseleave", () => {
+      tiltCard.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+    });
+
+    // Floating Hearts
+    const heartsLayer = document.querySelector(".hearts-layer");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("floating-heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 18 + 12) + "px";
+      heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+      heartsLayer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 420);
+  </script>
+
+</body>
+</html>
